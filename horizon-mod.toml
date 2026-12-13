@@ -1,6 +1,6 @@
 id = "gearbox_waila"
 name = "GearBox WAILA"
-version = "0.1.0"
+version = "0.1.1"
 description = "A compact \"what am I looking at\" panel: block and entity names, the mod they come from, the right tool, growth, redstone settings, machine and container contents, health, armor, owners and villager jobs. Inspired by WAILA / Jade; an independent reimplementation."
 authors = ["HerculeWu"]
 license = "CC-BY-NC-SA-4.0"
@@ -11,5 +11,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "420ded0b63f9dc1af902467c2e2ed48c46e771805a11ba1b1d811e1035b43c3dec9612c140722c9ba90d00b0d87febd05c208946e74feec7bd807f553974e8b8"
+sha512 = "7a39719389c472e2f7a261d65026ad8f55c624316ac20d9ff8a1bf0572341b8dec1e92f8d22a56abffec8e9b33c337fbd35e0b1a4b8e25bdd378e09b9e8181f2"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

@@ -44,6 +44,10 @@ Inspired by WAILA / Jade; an independent reimplementation for Horizon, sharing n
 Put `gearbox_waila.hmod` in your instance's `horizon-mods/` folder and add `mod.gearbox_waila:true` to
 `horizon-mods.txt`. Install it on the server as well for container and entity details.
 
+## Changes in 0.1.1
+
+- Rebuilt for Horizon Nightly 2026-12-06 (11cd443). No change in behaviour.
+
 ## Build
 
 ```sh
