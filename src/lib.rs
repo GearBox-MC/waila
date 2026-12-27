@@ -68,6 +68,36 @@ impl Hooks for Waila {
         client::key_event(&*host, event.key, event.action);
     }
 
+    fn player_tick_post(&self, host: HostSide<'_>, event: &mut PlayerTickPostEvent) {
+        if let HostSide::Server(host) = host {
+            net::answer_pending(host, event.player);
+        }
+    }
+
+    fn player_logged_in(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedInEvent<'_>) {
+        net::forget(event.player);
+    }
+
+    fn player_logged_out(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        net::forget(event.player);
+    }
+
+    fn server_stopped(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent) {
+        net::clear();
+    }
+
+    fn server_tick(&self, _host: &mut dyn ServerHost, _event: &mut ServerTickEvent<'_>) {
+        net::expire();
+    }
+
+    fn player_respawned(&self, _host: &mut dyn ServerHost, event: &mut PlayerRespawnedEvent<'_>) {
+        net::forget(event.player);
+    }
+
+    fn player_changed_dimension(&self, _host: &mut dyn ServerHost, event: &mut PlayerChangedDimensionEvent<'_>) {
+        net::forget(event.player);
+    }
+
     fn client_player_logging_in(&self, _host: &mut dyn ClientHost, _event: &mut ClientPlayerLoggingInEvent) {
         client::logging_in();
     }
